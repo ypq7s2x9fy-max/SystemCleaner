@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Cleaner - Скачать бесплатно</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 40, 83, 0.5) 0%, rgba(4, 12, 24, 0.5) 90%),
+                radial-gradient(circle at 90% 80%, rgba(0, 0, 0, 0.8) 0%, transparent 50%);
+        }
+        
+        /* Украинский флаг в углу */
+        .ukraine-flag {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 80px;
+            height: 50px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .ukraine-flag:hover {
+            transform: scale(1.05);
+        }
+        
+        .ukraine-flag .blue {
+            height: 50%;
+            background: #0057b7;
+        }
+        
+        .ukraine-flag .yellow {
+            height: 50%;
+            background: #ffd700;
+        }
+        
+        .ukraine-flag::after {
+            content: "🇺🇦";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .container {
+            background: rgba(20, 20, 20, 0.95);
+            border-radius: 20px;
+            box-shadow: 
+                0 0 60px rgba(0, 100, 255, 0.2),
+                0 20px 60px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #1a1a1a, #2a2a2a);
+            color: white;
+            text-align: center;
+            padding: 50px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0057b7, #ffd700);
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #00bfff, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 191, 255, 0.3);
+        }
+        
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            color: #cccccc;
+        }
+        
+        .content {
+            padding: 50px;
+        }
+        
+        .download-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .download-section h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #ffffff;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .download-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, #0057b7, #ffd700);
+            border-radius: 3px;
+        }
+        
+        .download-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 25px 40px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #0057b7, #007bff);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 87, 183, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 87, 183, 0.6);
+            background: linear-gradient(45deg, #0047a3, #0066cc);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #1a1a1a;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(45deg, #ffcc00, #ffe033);
+        }
+        
+        .btn-icon {
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-text {
+            flex-grow: 1;
+            text-align: center;
+        }
+        
+        .btn-desc {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 5px;
+            font-weight: normal;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+        
+        .feature {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .feature:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(0, 87, 183, 0.3);
+        }
+        
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .feature h3 {
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .feature p {
+            color: #aaaaaa;
+            line-height: 1.6;
+        }
+        
+        .instructions {
+            background: rgba(0, 87, 183, 0.1);
+            padding: 35px;
+            border-radius: 15px;
+            margin: 40px 0;
+            border-left: 5px solid #0057b7;
+        }
+        
+        .instructions h3 {
+            color: #ffffff;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .instructions ol {
+            margin-left: 25px;
+        }
+        
+        .instructions li {
+            margin-bottom: 20px;
+            padding-left: 10px;
+            color: #cccccc;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .instructions strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+        
+        .info-box {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border-left: 5px solid #ffd700;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .info-icon {
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0 0 20px 20px;
+        }
+        
+        footer p {
+            color: #888888;
+            margin-bottom: 10px;
+        }
+        
+        .version {
+            display: inline-block;
+            background: rgba(0, 87, 183, 0.3);
+            color: #0057b7;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+            border: 1px solid rgba(0, 87, 183, 0.5);
+        }
+        
+        .copyright {
+            color: #666666;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 30px;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .btn {
+                padding: 20px;
+                font-size: 1.2rem;
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .btn-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.8rem;
+            }
+            
+            .ukraine-flag {
+                width: 60px;
+                height: 40px;
+                top: 15px;
+                right: 15px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Анимация появления */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .container {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .btn {
+            animation: fadeIn 0.8s ease-out 0.3s backwards;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Украинский флаг в углу -->
+    <div class="ukraine-flag" title="Україна">
+        <div class="blue"></div>
+        <div class="yellow"></div>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-shield-alt"></i> System Cleaner</h1>
+            <p>Профессиональная очистка и оптимизация Windows</p>
+            <div class="version">Версия 3.0 | Бесплатно | Без рекламы</div>
+        </div>
+        
+        <div class="content">
+            <div class="download-section">
+                <h2><i class="fas fa-download"></i> Скачать программу</h2>
+                <p style="color: #aaaaaa; margin-bottom: 30px; font-size: 1.1rem;">
+                    Выберите подходящую версию для вашей системы
+                </p>
+                
+                <div class="download-buttons">
+                    <!-- УСТАНОВЩИК (EXE) - ВАША ПЕРВАЯ ССЫЛКА -->
+                    <a href="https://limewire.com/d/DbmXN#vIWxndqWWy" class="btn btn-primary" target="_blank">
+                        <div class="btn-icon">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <div class="btn-text">
+                            Установщик (EXE)
+                            <div class="btn-desc">Рекомендуется для большинства пользователей • 3.5 MB</div>
+                        </div>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    
+                    <!-- ПОРТАТИВНАЯ ВЕРСИЯ - ВАША ВТОРАЯ ССЫЛКА -->
+                    <a href="https://limewire.com/d/5Mzpe#UwSfGYLujV" class="btn btn-secondary" target="_blank">
+                        <div class="btn-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div class="btn-text">
+                            Портативная версия (ZIP)
+                            <div class="btn-desc">Без установки • Можно запускать с флешки • 2.8 MB</div>
+                        </div>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="info-box">
+                    <div class="info-icon">⚠️</div>
+                    <div>
+                        <strong>Важно:</strong> Программа запросит права администратора для полного доступа к системным файлам.
+                        Это нормально и необходимо для качественной очистки.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Молниеносная очистка</h3>
+                    <p>Удаление временных файлов, кэша и мусора за секунды. Освободите до 10 ГБ места.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>100% безопасность</h3>
+                    <p>Не затрагивает системные файлы и пользовательские данные. Только временные файлы.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Все браузеры</h3>
+                    <p>Очистка кэша Chrome, Edge, Firefox, Opera, Brave и других браузеров.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Интеллектуальный анализ</h3>
+                    <p>Умное сканирование и выявление ненужных файлов без риска для системы.</p>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <h3><i class="fas fa-cogs"></i> Инструкция по установке</h3>
+                <ol>
+                    <li><strong>Скачайте установщик</strong> — нажмите на синюю кнопку выше</li>
+                    <li><strong>Запустите файл</strong> — откройте <strong>SystemCleaner_Setup.exe</strong></li>
+                    <li><strong>Подтвердите установку</strong> — нажмите "Да" при запросе прав администратора</li>
+                    <li><strong>Следуйте инструкциям</strong> — выберите папку установки и создание ярлыков</li>
+                    <li><strong>Запустите программу</strong> — откройте с рабочего стола или меню Пуск</li>
+                    <li><strong>Выберите тип очистки</strong> — быстрая, глубокая или выборочная</li>
+                    <li><strong>Наслаждайтесь</strong> — чистой и быстрой системой!</li>
+                </ol>
+            </div>
+            
+            <div style="text-align: center; margin: 40px 0;">
+                <h3 style="color: #ffffff; margin-bottom: 20px;">Системные требования</h3>
+                <div style="display: inline-flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
+                    <span style="background: rgba(0, 87, 183, 0.2); padding: 10px 20px; border-radius: 10px; color: #ffffff;">
+                        <i class="fas fa-windows"></i> Windows 7/8/10/11
+                    </span>
+                    <span style="background: rgba(0, 87, 183, 0.2); padding: 10px 20px; border-radius: 10px; color: #ffffff;">
+                        <i class="fas fa-microchip"></i> 512 MB RAM
+                    </span>
+                    <span style="background: rgba(0, 87, 183, 0.2); padding: 10px 20px; border-radius: 10px; color: #ffffff;">
+                        <i class="fas fa-hdd"></i> 10 MB свободно
+                    </span>
+                    <span style="background: rgba(0, 87, 183, 0.2); padding: 10px 20px; border-radius: 10px; color: #ffffff;">
+                        <i class="fas fa-user-shield"></i> Права админа
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p><i class="fas fa-envelope"></i> Поддержка: 2010turyk.artem@gmail.com</p>
+            <p><i class="fas fa-globe"></i> Следите за обновлениями</p>
+            <p><i class="fas fa-code"></i> Разработано с ❤️ для Windows-пользователей</p>
+            
+            <div class="copyright">
+                © 2024 System Cleaner. Все права защищены.<br>
+                Windows является зарегистрированной торговой маркой Microsoft Corporation.
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Анимация при наведении на кнопки
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Подсветка флага при наведении
+        const flag = document.querySelector('.ukraine-flag');
+        flag.addEventListener('mouseenter', function() {
+            this.style.boxShadow = '0 6px 20px rgba(0, 87, 183, 0.7)';
+        });
+        
+        flag.addEventListener('mouseleave', function() {
+            this.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.5)';
+        });
+        
+        // Клик по флагу
+        flag.addEventListener('click', function() {
+            alert('Слава Україні! 🇺🇦\n\nПрограмма разработана украинским разработчиком.');
+        });
+        
+        // Отслеживание скачиваний
+        document.querySelectorAll('a[href*="limewire.com"]').forEach(link => {
+            link.addEventListener('click', function() {
+                console.log('Скачивание: ' + this.querySelector('.btn-text').textContent.trim());
+                // Здесь можно добавить аналитику (Google Analytics и т.д.)
+            });
+        });
+    </script>
+</body>
+</html>
